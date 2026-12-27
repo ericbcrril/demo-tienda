@@ -8,3 +8,15 @@
 - Para publicar la demo, importa el monorepo en Vercel o Netlify y selecciona `apps/storefront`; usa `pnpm --filter @dtc/storefront build`.
 - Para producción faltan backend Medusa configurado, base de datos, catálogo real, pagos, envíos y políticas operativas.
 - La demo no activa funciones empresariales de Medusa. Se conserva `LICENSE` y el código MIT original.
+
+## Detalles de la demo
+
+- **Stack:** Next.js storefront (base Medusa, sin backend activo en la demo).
+- **Estilo:** identidad visual BuboLabs (petróleo, teal, ámbar y arena).
+- **Alcance:** concepto de portafolio con datos ficticios; no es un producto conectado a un negocio real ni listo para operar sin adaptación.
+- **Contacto BuboLabs:** https://bubolabs.dev · contacto@bubolabs.dev
+
+## Licencia y créditos
+
+- Plantilla original: Medusa DTC starter (Medusa), `LICENSE`, bajo licencia MIT.
+- Se conserva el archivo de licencia y el aviso de copyright original, como exige MIT. La adaptación, textos e imágenes de la demo son trabajo de BuboLabs sobre esa base.
