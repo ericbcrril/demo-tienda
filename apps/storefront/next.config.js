@@ -73,3 +73,6 @@ const nextConfig = {
 }
 
 module.exports = nextConfig
+
+// Cloudflare bindings during `next dev` (no-op in production build)
+try { require("@opennextjs/cloudflare").initOpenNextCloudflareForDev() } catch {}

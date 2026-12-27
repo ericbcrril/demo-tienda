@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "demo-tienda",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-05-05",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "demo-tienda"
+    }
+  ],
+  "vars": {
+    "NEXT_PUBLIC_BASE_URL": "https://tienda.bubolabs.dev",
+    "NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY": "pk_demo",
+    "NEXT_PUBLIC_DEFAULT_REGION": "mx"
+  }
+}

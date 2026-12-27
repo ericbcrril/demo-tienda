@@ -1,5 +1,3 @@
-export const runtime = 'edge';
-
 import { sdk } from "@lib/config"
 import { listRegions } from "@lib/data/regions"
 import { getSiteOrigin, listCountryCodes } from "@lib/util/site"
@@ -34,7 +32,8 @@ type Entry = { handle?: string | null; updated_at?: string | Date | null }
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const query = { fields: "handle,updated_at", limit: PAGE_SIZE }
 
-  const [origin, regions, products, categories, collections] = await Promise.all([
+  // Demo sin backend Medusa en Cloudflare: si no responde, sitemap solo estático.
+  const settled = await Promise.allSettled([
     getSiteOrigin(),
     listRegions(),
     listAll<Entry>((offset) =>
@@ -53,6 +52,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         .then((res) => ({ items: res.collections, count: res.count }))
     ),
   ])
+  const origin = settled[0].status === "fulfilled" ? settled[0].value : "https://tienda.bubolabs.dev"
+  const regions = settled[1].status === "fulfilled" ? settled[1].value : []
+  const products = settled[2].status === "fulfilled" ? settled[2].value : []
+  const categories = settled[3].status === "fulfilled" ? settled[3].value : []
+  const collections = settled[4].status === "fulfilled" ? settled[4].value : []
 
   const toEntries = (base: string, prefix: string, items: Entry[]) =>
     items
@@ -62,7 +66,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         lastModified: item.updated_at ? new Date(item.updated_at) : undefined,
       }))
 
-  return listCountryCodes(regions).flatMap((countryCode) => {
+  const codes = listCountryCodes(regions)
+  return (codes.length ? codes : ["mx"]).flatMap((countryCode) => {
     const base = `${origin}/${countryCode}`
     return [
       ...STATIC_PATHS.map((path) => ({ url: `${base}${path}` })),
