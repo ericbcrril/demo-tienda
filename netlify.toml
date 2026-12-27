@@ -1,0 +1,5 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "turbo run build --filter @dtc/backend"
+  publish = "apps/backend/.medusa/server"
