@@ -1,3 +1,5 @@
+export const runtime = 'edge';
+
 import { sdk } from "@lib/config"
 import { listRegions } from "@lib/data/regions"
 import { getSiteOrigin, listCountryCodes } from "@lib/util/site"

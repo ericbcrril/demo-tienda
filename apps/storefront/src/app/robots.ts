@@ -1,3 +1,5 @@
+export const runtime = 'edge';
+
 import { getSiteOrigin } from "@lib/util/site"
 import type { MetadataRoute } from "next"
 
