@@ -1,0 +1,6 @@
+[build]
+command = "pnpm --filter @dtc/storefront build"
+publish = "apps/storefront/.next"
+
+[[plugins]]
+package = "@netlify/plugin-nextjs"

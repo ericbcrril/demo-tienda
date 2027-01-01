@@ -1,21 +1,10 @@
-import { getSiteOrigin } from "@lib/util/site"
 import type { MetadataRoute } from "next"
 
-export default async function robots(): Promise<MetadataRoute.Robots> {
-  const origin = await getSiteOrigin()
-
+export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: "/",
-      disallow: [
-        "/*/cart",
-        "/*/checkout",
-        "/*/account",
-        "/*/order/",
-        "/buy/",
-      ],
+      disallow: "/",
     },
-    sitemap: `${origin}/sitemap.xml`,
   }
 }
